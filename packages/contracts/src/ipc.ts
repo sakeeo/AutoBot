@@ -48,6 +48,9 @@ export const BulkHandlingSchema = z
   .object({ chatIds: z.array(z.string().min(1).max(200)).min(1).max(500), to: z.enum(['manusia', 'bot']) })
   .strict()
 export const QuestionSchema = z.string().trim().min(1).max(2000)
+/** Earlier turns of a test chat, so the preview answers like the next message of the same conversation. */
+export const TestHistorySchema = z.array(z.object({ role: z.enum(['user', 'bot']), text: z.string().trim().min(1).max(4000) }).strict()).max(40).default([])
+export type TestHistory = z.infer<typeof TestHistorySchema>
 export const LimitSchema = z.number().int().min(1).max(500)
 
 export interface DashboardPeriod { replied: number; refused: number; handoff: number; errors: number; links: number }
@@ -61,6 +64,10 @@ export interface DashboardData {
   waitingAdmin: number
   recent: LogRow[]
   files: { indexed: number; failed: number }
+  /** Customer messages received since local midnight (groups excluded). */
+  incomingToday?: number
+  /** Customers the bot has collected lead details for (name, need, …). */
+  leads?: number
 }
 
 export interface FeedMessage {
@@ -73,6 +80,8 @@ export interface FeedMessage {
 }
 /** Who answers a chat: the bot, the bot's handoff waiting for an admin, or a person who took over. */
 export type Handling = 'bot' | 'menunggu_admin' | 'manusia'
+/** What the panel shows above a chat: why it was handed over and what the bot learnt (lead, stage, product). */
+export interface ChatInfo { handling: Handling; handoffReason: string | null; handoffAt: number | null; stage: string; lead: Record<string, string>; product: string | null }
 export interface ChatSummary { chatId: string; isGroup: boolean; last: FeedMessage; count: number; handling: Handling }
 
 export interface FileInfo {
@@ -144,7 +153,7 @@ export interface Api {
   /** Deletes an indexed knowledge file (named relative to the knowledge folder) from disk and the index. */
   kbDelete(file: string): Promise<{ ok: boolean }>
   onIndexStatus(cb: (e: IndexStatusEvent) => void): () => void
-  testQuestion(q: string): Promise<TestResult>
+  testQuestion(q: string, history?: { role: 'user' | 'bot'; text: string }[]): Promise<TestResult>
   saveApiKey(key: string): Promise<{ ok: boolean; error?: string; models?: string[] }>
   hasApiKey(): Promise<boolean>
   listModels(): Promise<{ ok: true; models: string[] } | { ok: false; error: string }>
@@ -180,6 +189,7 @@ export interface Api {
   setHandlingBulk(chatIds: string[], to: 'manusia' | 'bot'): Promise<{ changed: number }>
   sendAsAdmin(chatId: string, text: string): Promise<{ ok: true } | { ok: false; error: string }>
   getThread(chatId: string): Promise<FeedMessage[]>
+  getChatInfo(chatId: string): Promise<ChatInfo>
   onMessage(cb: (m: FeedMessage) => void): () => void
   onHandoff(cb: (e: { chatId: string; reason: string; summary: string }) => void): () => void
   // Google Sheets connector (owner only)

@@ -12,7 +12,7 @@ import type { AiProvider } from './answer/ai-answerer'
 import type { WaGateway } from './wa/gateway'
 import type { ConnStatus, Settings } from '@autobot/contracts/types'
 import { CHANNELS as C } from '@autobot/contracts/channels'
-import { ApiKeySchema, BulkHandlingSchema, ChatIdSchema, LimitSchema, MemoryPatchSchema, QuestionSchema, SettingsPatchSchema, type LogRow } from '@autobot/contracts/ipc'
+import { ApiKeySchema, BulkHandlingSchema, ChatIdSchema, LimitSchema, MemoryPatchSchema, QuestionSchema, SettingsPatchSchema, TestHistorySchema, type LogRow } from '@autobot/contracts/ipc'
 import { buildDashboard } from './stats'
 import { listModels, saveApiKey } from './ai-key'
 import type { BrandHandlers } from './brand-ipc'
@@ -84,7 +84,7 @@ export function buildRpc(d: RpcDeps): RpcHandlers {
     return { ok: true }
   })
 
-  handle(C.testQuestion, (q: unknown) => d.pipeline.preview(QuestionSchema.parse(q)))
+  handle(C.testQuestion, (q: unknown, history?: unknown) => d.pipeline.preview(QuestionSchema.parse(q), TestHistorySchema.parse(history ?? [])))
 
   handle(C.saveApiKey, (key: unknown) => {
     const parsed = ApiKeySchema.safeParse(key)
@@ -178,6 +178,13 @@ export function buildRpc(d: RpcDeps): RpcHandlers {
   })
   handle(C.listChats, () => d.feed.chats())
   handle(C.getThread, (chatId: unknown) => d.feed.thread(ChatIdSchema.parse(chatId)))
+  handle(C.getChatInfo, (chatId: unknown) => {
+    const id = ChatIdSchema.parse(chatId)
+    const s = d.conv.getState(id)
+    const h = d.db.prepare("SELECT reason, created_at AS at FROM handoffs WHERE chat_id = ? AND status = 'open' ORDER BY id DESC LIMIT 1").get(id) as { reason: string; at: number } | undefined
+    const p = s.productId ? (d.db.prepare('SELECT name FROM products WHERE id = ?').get(s.productId) as { name: string } | undefined) : undefined
+    return { handling: s.status, handoffReason: h?.reason ?? null, handoffAt: h?.at ?? null, stage: s.stage, lead: s.lead, product: p?.name ?? null }
+  })
   handle(C.getDashboard, () => buildDashboard(d.db, Date.now()))
   return handlers
 }
