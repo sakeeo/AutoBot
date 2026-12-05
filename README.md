@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="build/autobot-logo.png" width="360" alt="AutoBot: WhatsApp support, automated" />
+<img src="build/autobot-logo.png" width="250" alt="AutoBot: WhatsApp support, automated" />
 
 # AutoBot
 
