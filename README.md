@@ -1,177 +1,184 @@
 <div align="center">
 
-# 🤖 AutoBot — AI WhatsApp Customer Service & Auto-Reply
+<img src="build/icon.png" width="320" alt="AutoBot: WhatsApp support, automated" />
 
-**Platform otomatisasi balasan WhatsApp berbasis AI dengan serah terima mulus ke admin (*human-in-the-loop*), manajemen basis pengetahuan multi-format, dan arsitektur terisolasi siap produksi.**
+# AutoBot
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+**WhatsApp support, automated.** AI answers from your own knowledge base and hands the conversation to a human the moment the rules say so.
+
+Built with Next.js 16, React 19, Node.js 22 and SQLite. **55 RPC methods behind one allowlist, 880 tests across 65 files, one owner account guarded by TOTP and step-up auth.**
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![Tests](https://img.shields.io/badge/tests-880%20passed-brightgreen?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 
-<br />
-
-![Dashboard AutoBot](docs/screenshots/desktop-light_dashboard.png)
+[Live Preview](#-live-preview) • [Key Features](#-key-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Operations](#-operations) • [Quality](#-quality-assurance) • [Deployment](#-production-deployment)
 
 </div>
 
----
+## 🖼️ Live Preview
 
-## ✨ Tentang Proyek
+No public URL is hosted. The panel runs at `http://localhost:3000` after the Quick Start; screenshots use fictitious numbers (`62800000010x`).
 
-**AutoBot** dirancang untuk membantu bisnis dan tim operasional menangani pesan WhatsApp pelanggan secara otomatis 24/7 tanpa kehilangan sentuhan manusia. Berbeda dari bot konvensional yang kaku, AutoBot memadukan **LLM (Claude AI)** dengan **basis pengetahuan bisnis** (dokumen & Google Sheets), serta dilengkapi panel kendali web modern untuk memantau performa, menguji jawaban, hingga mengambil alih percakapan secara *real-time*.
+<p align="center"><img src="docs/screenshots/desktop-light_dashboard.png" width="100%" alt="Dashboard with daily counters, seven-day trend and quick-start checklist" /></p>
 
-Dibangun dengan fokus pada **keamanan dan keandalan produksi**, AutoBot memisahkan panel web (`apps/web`) dari mesin bot WhatsApp (`apps/worker`) sehingga sesi WhatsApp, API key AI, dan kredensial Google tidak pernah terekspos ke lapisan UI.
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-light_pesan-percakapan.png" width="100%" alt="Conversation list with status filters and handoff badges" /><br /><br /><strong>Messages</strong>: four status filters, take-over and hand-back, admin replies</td>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-light_pengetahuan.png" width="100%" alt="Knowledge page with files and Google Sheets sources" /><br /><br /><strong>Knowledge</strong>: files, Google Sheets sources, sample data</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-light_uji.png" width="100%" alt="WhatsApp-style answer sandbox" /><br /><br /><strong>Answer Sandbox</strong>: WhatsApp-style simulation before the bot goes live</td>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-light_log.png" width="100%" alt="Message log with sources and escalation reasons" /><br /><br /><strong>Log</strong>: sources, decision and escalation reason per reply</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-light_connector.png" width="100%" alt="WhatsApp connector, bot switch and service health" /><br /><br /><strong>Connector</strong>: WhatsApp session, bot switch, clock health</td>
+    <td width="50%" align="center"><img src="docs/screenshots/desktop-dark_dashboard.png" width="100%" alt="Dashboard in dark theme" /><br /><br /><strong>Dark theme</strong>: same data, no separate build</td>
+  </tr>
+</table>
 
----
-
-## 🚀 Fitur Utama
-
-- **📊 Dashboard & Analitik Harian**
-  Pantau metrik kunci secara sekilas: total pesan hari ini, persentase balasan otomatis bot, percakapan yang diserahkan ke admin, jumlah *lead*, serta kartu **Mulai Cepat** (saklar bot & *checklist* 4 langkah).
-- **💬 Manajemen Pesan & *Human-in-the-Loop***
-  Filter percakapan berdasarkan status (**Semua / Butuh admin / Bot / Diambil alih**). Admin dapat menekan **Ambil alih** untuk membalas langsung dari panel, lalu **Kembalikan ke bot** kapan saja.
-- **📚 Basis Pengetahuan Multi-Format & Google Sheets**
-  Unggah dokumen bisnis (**PDF, DOCX, XLSX**), sinkronkan langsung dari **Google Sheets**, atau uji coba cepat menggunakan fitur *"Pakai data contoh"*.
-- **🧪 Sandbox Uji Jawaban & Audit Log Transparan**
-  Simulasikan percakapan ala WhatsApp sebelum bot aktif ke pelanggan, lengkap dengan halaman **Log** yang menampilkan sumber pengetahuan dan alasan di balik setiap balasan AI.
-- **🔐 Keamanan Tingkat Produksi**
-  Model *single-owner* dengan *hashing* password **Argon2**, autentikasi dua faktor (**TOTP Authenticator**) + 10 kode pemulihan, verifikasi **OTP WhatsApp** saat *onboarding*, dan isolasi rahasia antar layanan.
-- **🌓 UI Responsif & Mode Gelap**
-  Pengalaman optimal di **Desktop** maupun **Mobile** (navigasi bar bawah: Beranda, Pesan, Uji, Lainnya) dengan dukungan tema terang dan gelap.
-
----
-
-## 🖼️ Galeri Tampilan
-
-> *Catatan: Data pada tangkapan layar menggunakan data fiktif (nomor `62800000010x` dan pelanggan contoh).*
-
-### Desktop
-
-| Pesan: filter status, lencana & serah ke admin | Pengetahuan: berkas, Google Sheet & data contoh |
-| :---: | :---: |
-| ![Pesan](docs/screenshots/desktop-light_pesan-percakapan.png) | ![Pengetahuan](docs/screenshots/desktop-light_pengetahuan.png) |
-| **Uji Jawaban: simulasi gaya WhatsApp** | **Log: sumber & alasan tiap balasan AI** |
-| ![Uji Jawaban](docs/screenshots/desktop-light_uji.png) | ![Log](docs/screenshots/desktop-light_log.png) |
-| **Connector: WhatsApp, saklar bot & status layanan** | **Mode Gelap (Dark Theme)** |
-| ![Connector](docs/screenshots/desktop-light_connector.png) | ![Dashboard Gelap](docs/screenshots/desktop-dark_dashboard.png) |
-
-### Mobile
+<details>
+<summary>📐 Mobile layout</summary>
 
 <p align="center">
-  <img src="docs/screenshots/mobile-light_dashboard.png" width="240" alt="Beranda mobile" />
-  <img src="docs/screenshots/mobile-light_pesan-percakapan.png" width="240" alt="Percakapan mobile" />
-  <img src="docs/screenshots/mobile-dark_dashboard.png" width="240" alt="Beranda mobile gelap" />
+  <img src="docs/screenshots/mobile-light_dashboard.png" width="240" alt="Mobile dashboard" />
+  <img src="docs/screenshots/mobile-light_pesan-percakapan.png" width="240" alt="Mobile conversation view" />
+  <img src="docs/screenshots/mobile-dark_dashboard.png" width="240" alt="Mobile dashboard in dark theme" />
 </p>
+
+</details>
 
 ---
 
-## 🏗️ Arsitektur & Tech Stack
+## ✨ Key Features
 
-AutoBot menggunakan arsitektur **monorepo terpisah** (*privilege separation*) di balik *reverse proxy* **Caddy**:
+| Module | Capabilities |
+| :--- | :--- |
+| **Dashboard (`buildDashboard`)** | Five counters (`replied`, `refused`, `handoff`, `errors`, `links`), a seven-day trend, and a four-step start checklist. |
+| **Conversations (`ReplyPipeline`, `HandoffService`)** | Four status filters (all, needs admin, bot, taken over), take-over, hand-back, bulk switching via `chat:set-handling-bulk`, and admin send-as. |
+| **Answer Gate (`decide`)** | SQLite FTS5 retrieval, a `0.6` coverage threshold, at most five hits per reply, and explicit `out_of_context` reasons. |
+| **Policy Engine (`evaluateRules`)** | Six forced-handoff triggers, including sensitive keywords, two low-confidence turns, and `STALL_TURNS = 6` without progress. Deterministic rules run before the model suggestion. |
+| **Knowledge Base (`chunkText`, `IndexStore`)** | Seven file extensions (`.md`, `.txt`, `.pdf`, `.docx`, `.csv`, `.xlsx`, `.json`), 500-token chunks with 80-token overlap, and reindex on demand. |
+| **Google Sheets Connector** | Multiple read-only sources, preview before sync, change confirmation, and an owner-approved domain allowlist for checkout links. |
+| **Brand Studio** | Six tabs (identity, conversion rules, links, leads, hours, reply behavior), 20 retained versions, presets, import/export, and chat preview. |
+| **AI Settings** | Seven providers: Claude, OpenAI, DeepSeek, Gemini, Groq, OpenRouter and any OpenAI-compatible endpoint. Keys stay in the worker. |
+| **Auth & Security** | Argon2id passwords, mandatory TOTP, 10 recovery codes, WhatsApp OTP, 10 step-up RPC methods, device revocation, 30-minute idle and 12-hour absolute sessions. |
+| **RPC Contract (`packages/contracts`)** | 61 channels (55 methods + 6 events), two principals (`owner`, `setup`), and four methods for the setup wizard. |
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    User["👤 Pemilik / Admin"] -->|HTTPS| Caddy["Caddy Proxy"]
-    Caddy --> Web["apps/web\n(Next.js 16 • UI, Auth, TOTP)"]
-    Web <-->|Internal RPC + SSE\npackages/contracts| Worker["apps/worker\n(Node.js 22 • Baileys, AI, Knowledge)"]
-    Worker <--> WA["📱 WhatsApp"]
-    Worker <--> AI["🧠 Anthropic Claude"]
-    Worker <--> Sheets["📄 Google Sheets & Docs"]
+  Owner["👤 Owner (browser)"] -->|HTTPS| Caddy["Caddy<br/>only public listener"]
+  Caddy -->|edge network| Web["apps/web<br/>Next.js · auth · TOTP · BFF"]
+  Web -->|"RPC + SSE · WORKER_TOKEN"| Worker["apps/worker<br/>Baileys · gate · rules · knowledge"]
+  Worker <-->|WebSocket| WA["WhatsApp"]
+  Worker -->|HTTPS · BYOK| AI["AI provider"]
+  Worker -->|read-only| Sheets["Google Sheets API"]
+  Customer["👤 Customer"] <--> WA
 ```
 
-### Struktur Monorepo
-
-```text
-apps/web             Panel web: login, wizard setup, UI (tidak menyimpan sesi WA, API key, atau kunci Google)
-apps/worker          Mesin bot: WhatsApp (Baileys), pipeline AI, parser dokumen, sinkron Google Sheets & rahasia bot
-packages/contracts   Kontrak bersama (nama RPC, skema validasi Zod, dan tipe TypeScript)
-deploy/              Dockerfile, docker-compose, Caddyfile, skrip init/backup/restore/reset, & uji E2E Docker
-```
-
-### Teknologi yang Digunakan
-
-| Lapisan | Teknologi |
-| :--- | :--- |
-| **Frontend & Panel Web** | Next.js 16, React 19, TypeScript, Bootstrap 5, Bootstrap Icons |
-| **Bot Engine & AI** | Node.js 22, `@whiskeysockets/baileys`, `@anthropic-ai/sdk`, Pino |
-| **Knowledge Parser** | `pdf-parse` (PDF), `mammoth` (DOCX), `read-excel-file` (XLSX), Google Sheets Sync |
-| **Database & Validasi** | SQLite (`better-sqlite3`), Zod |
-| **Keamanan & Auth** | Argon2 (`@node-rs/argon2`), TOTP 2FA, Recovery Codes, WhatsApp OTP |
-| **Infrastruktur & Testing** | Docker Compose, Caddy, Vitest, Testing Library, End-to-End Docker Suite |
+- **Credential isolation.** `apps/web` never holds the WhatsApp session, AI key or Google key; only `apps/worker` mounts `ENGINE_SECRET_KEY`. A compromised panel cannot impersonate the bot.
+- **Allowlist-first RPC.** Every call is checked against `rpc-policy.ts`; unlisted methods are refused, `setup` may call only four, and ten destructive methods require password re-entry within `REAUTH_WINDOW_MS` (10 minutes).
+- **Retrieval before generation.** `decide()` rejects empty or weak matches at `0.6`, so the model sees at most five grounded chunks; low-confidence and stalled conversations escalate instead of guessing.
+- **One socket, one writer.** `instance-lock.ts` keeps a single Baileys connection, and SQLite runs in WAL mode with forward-only migrations (`db.ts`).
 
 ---
 
-## ⚡ Mulai Cepat
+## 🛠️ Tech Stack
 
-### 1. Pengembangan Lokal (Tanpa Docker)
+- **Backend:** `next@16.4.6`, `react@19.3.1`, `@whiskeysockets/baileys@7.0.0-rc14`, `@anthropic-ai/sdk@1.8.0`, `pino@10.4.0`, `zod@4.6.7`, `better-sqlite3@13.2.0`
+- **Knowledge:** `pdf-parse@2.4.5`, `mammoth@1.13.0`, `read-excel-file@9.3.20`, Google Sheets API, SQLite FTS5 (`unicode61 remove_diacritics 2`)
+- **Frontend:** `bootstrap@5.3.9`, `bootstrap-icons@1.13.2`, `@fontsource/inter@5.3.0`, `qrcode@1.5.4`, React Server Components
+- **Security:** `@node-rs/argon2@2.2.2`, TOTP, HMAC-hashed OTP challenges, AES-GCM secrets encrypted with a 32-byte key
+- **Quality & Verification:** `typescript@7.0.2` (strict), `vitest@5.1.0`, `@testing-library/react@16.3.3`, Docker E2E suite with a stub worker
+- **Infrastructure:** `docker compose`, Caddy (automatic HTTPS), Node.js 22 slim images, four networks, three file-mounted secrets
 
-Membutuhkan **Node.js 22**.
+---
+
+## 🚀 Quick Start
+
+Requires Node.js 22 and npm; Docker is only needed for the container path.
 
 ```bash
+git clone https://github.com/sakeeo/AutoBot.git autobot && cd autobot
 npm install
-npm run dev
+npm run dev                 # web + worker, http://localhost:3000
 ```
 
-Buka `http://localhost:3000`. Salin **Token setup** yang tercetak di terminal ke langkah pertama wizard.  
-Data dan rahasia lokal tersimpan di `.local-data/` (diabaikan git) — hapus folder tersebut untuk memulai ulang dari awal.
-
-### 2. Menjalankan dengan Docker (Web + Worker + Caddy)
+Docker path — Caddy in front, web and worker isolated:
 
 ```bash
-npm run docker:init     # Sekali saja: membuat 3 rahasia di deploy/secrets/ (jangan di-commit)
-npm run docker:up       # Membangun image dan menjalankan layanan
-npm run docker:logs     # Melihat log & menyalin Token setup dari log web
+npm run docker:init         # creates 3 secrets in deploy/secrets/ (never commit)
+npm run docker:up           # builds and starts caddy, web, worker
+npm run docker:logs         # read the setup token from the web log
 ```
 
-Buka `http://localhost:3000` (akses lokal). Untuk menggunakan port lain: `CADDY_HTTP_PORT=3100 npm run docker:up`.  
-Menghentikan layanan: `npm run docker:down` *(data tetap tersimpan di volume Docker)*.
+| Credential | Source |
+| :--- | :--- |
+| Setup token | Printed by `npm run dev`, or by `npm run docker:logs`; single use |
+| Owner WhatsApp number | Entered in the wizard; must differ from the bot number |
+| Username / password | Chosen in the wizard after WhatsApp is linked |
+| TOTP secret + 10 recovery codes | Enrolled in the wizard; shown once |
 
-### Alur Wizard Setup
+> ⚠️ The setup token, owner number and `deploy/secrets/*` are credentials. Enter the number only in the wizard — never in a file, commit, or chat. Keep `deploy/secrets/` out of backups.
 
-1. Masukkan **Token setup**
-2. Masukkan **nomor WhatsApp pemilik** *(harus berbeda dari nomor bot)*
-3. Pindai **QR Code** untuk menautkan nomor bot
-4. Verifikasi **kode OTP WhatsApp** yang dikirim ke nomor pemilik
-5. Buat **username & password**
-6. Aktifkan **Authenticator (TOTP)** dan simpan **10 kode pemulihan**
-
-> ⚠️ Nomor WhatsApp dimasukkan langsung melalui formulir wizard — jangan ditulis di berkas, commit, atau chat.
+Key environment variables: `APP_URL`, `WORKER_URL`, `WORKER_TOKEN_FILE`, `AUTH_SECRET_KEY_FILE`, `ENGINE_SECRET_KEY_FILE`, `SESSION_IDLE_MINUTES` (5–1440, default 30), `SESSION_ABSOLUTE_HOURS` (1–168, default 12).
 
 ---
 
-## 🛠️ Pemulihan Akun & Pengujian
+## ⚙️ Operations
 
-### Reset Akun (Lupa Username / Authenticator)
-Jika lupa password, gunakan tautan **"Lupa password?"** di halaman login. Jika lupa username atau kehilangan authenticator & kode pemulihan:
+There is no external job queue: `ReplyPipeline` is in-process and event-driven, and SSE carries `evt:message`, `evt:status` and `evt:handoff` to the panel.
 
-```bash
-npm run reset-account          # Mode lokal (hentikan npm run dev terlebih dahulu)
-npm run docker:reset-account   # Mode Docker
-```
-
-Perintah ini hanya menghapus kredensial akun; sesi WhatsApp, basis pengetahuan, dan pengaturan tetap aman.
-
-### Menjalankan Pengujian
+- **Clock watchdog.** `clock-monitor.ts` samples the HTTPS `Date` header every six hours; `/api/health` exposes `worker.clock.skewMs` and warns from 10 seconds.
+- **Health and restarts.** Both containers define health checks and `restart: unless-stopped`; web and worker run read-only with `cap_drop: ALL`.
+- **Backups.** `deploy/scripts/backup.sh` copies both SQLite databases online plus the WA session and knowledge files, encrypts with `age`, and prunes archives older than 14 days.
+- **Account recovery.** `npm run reset-account` deletes only owner credentials; sessions, knowledge and conversations remain. `deploy/scripts/reset.sh` erases everything.
 
 ```bash
-npm run typecheck           # Pemeriksaan tipe TypeScript
-npm test                    # Unit & integration test (Vitest: web + worker)
-bash deploy/test/run.sh     # E2E Docker: wizard, login, sesi, SSE via Caddy (worker tiruan)
+npm run reset-account            # local; stop npm run dev first
+npm run docker:reset-account     # Docker; prints a fresh setup token
+OUT_DIR=/backups AGE_RECIPIENT=age1... bash deploy/scripts/backup.sh
 ```
 
 ---
 
-## 📖 Dokumentasi Lanjutan
+## ✅ Quality Assurance
 
-- **Panduan Operasi & Deploy Publik:** [`docs/nextjs-refactor/operations.md`](docs/nextjs-refactor/operations.md)
-- **Rancangan Arsitektur:** [`docs/nextjs-refactor/architecture-plan.md`](docs/nextjs-refactor/architecture-plan.md)
-- **Release Gate Evidence:** [`docs/nextjs-refactor/release-gate-evidence.md`](docs/nextjs-refactor/release-gate-evidence.md) *(pastikan seluruh gerbang lulus sebelum membuka panel ke publik)*
+```bash
+npm run typecheck        # tsc --noEmit: exit 0
+npm test                 # 65 files, 880 tests passed
+bash deploy/test/run.sh  # Docker E2E: 37/37 checks (stub worker, Caddy)
+```
+
+`npm test` covers the contracts, web auth/rate limits, the answer gate, rules, guards, chunking, Sheets sync and accounting for handoffs. The Docker suite builds the real web image, puts it behind Caddy and drives the wizard, login, TOTP, session and SSE paths; see [release-gate-evidence.md](docs/nextjs-refactor/release-gate-evidence.md) for per-gate status.
+
+---
+
+## 📦 Production Deployment
+
+The stack is three services on four networks: `caddy` (`public`, `edge`), `web` (`edge`, `internal`), `worker` (`internal`, `egress`). Only Caddy publishes a port.
+
+```bash
+DOMAIN=panel.example.com APP_URL=https://panel.example.com \
+  CADDYFILE=Caddyfile CADDY_BIND=0.0.0.0 npm run docker:up
+```
+
+- **Secrets:** `deploy/secrets/{worker_token,auth_secret_key,engine_secret_key}` are mounted read-only and split by service; both processes refuse a worker token under 32 characters or an encryption key that is not 32 bytes.
+- **Public path:** DNS, ports 80/443, NTP and `APP_URL=https://…` are required. This VPS path is documented but not yet exercised in the repo's evidence; the local Docker path is.
+- **Upgrades:** back up, tag images with `TAG=<sha>`, then `docker compose up -d --build`. Roll back by tag; migrations are forward-only.
+
+Further reading: [operations.md](docs/nextjs-refactor/operations.md) · [architecture-plan.md](docs/nextjs-refactor/architecture-plan.md) · [design-guide.md](docs/design-guide.md) · [manual-acceptance.md](docs/manual-acceptance.md)
 
 ---
 
 <div align="center">
-  Dibuat oleh <strong>Kerabat Koding</strong>
+  Built by <strong>Kerabat Koding</strong>
 </div>
