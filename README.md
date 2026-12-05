@@ -1,22 +1,25 @@
 <div align="center">
 
-<img src="build/icon.png" width="320" alt="AutoBot: WhatsApp support, automated" />
+<img src="build/autobot-logo.png" width="360" alt="AutoBot: WhatsApp support, automated" />
 
 # AutoBot
+
+---
 
 **WhatsApp support, automated.** AI answers from your own knowledge base and hands the conversation to a human the moment the rules say so.
 
 Built with Next.js 16, React 19, Node.js 22 and SQLite. **55 RPC methods behind one allowlist, 880 tests across 65 files, one owner account guarded by TOTP and step-up auth.**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
-[![Tests](https://img.shields.io/badge/tests-880%20passed-brightgreen?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-30363d?style=flat-square&labelColor=30363d)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-30363d?style=flat-square&labelColor=30363d)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-30363d?style=flat-square&labelColor=30363d)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22-30363d?style=flat-square&labelColor=30363d)](https://nodejs.org/)
+[![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-30363d?style=flat-square&labelColor=30363d)](https://www.sqlite.org/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-30363d?style=flat-square&labelColor=30363d)](https://docs.docker.com/compose/)
+[![Tests](https://img.shields.io/badge/Tests-880%20Passed-2ea043?style=flat-square&labelColor=2ea043)](https://vitest.dev/)
+[![Typecheck](https://img.shields.io/badge/Typecheck-0%20Errors-8957e5?style=flat-square&labelColor=8957e5)](https://www.typescriptlang.org/)
 
-[Live Preview](#-live-preview) • [Key Features](#-key-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Operations](#-operations) • [Quality](#-quality-assurance) • [Deployment](#-production-deployment)
+[Preview](#-live-preview) • [Features](#-key-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Quality](#-quality-assurance) • [Deployment](#-production-deployment)
 
 </div>
 
